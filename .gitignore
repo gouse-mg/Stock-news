@@ -1,0 +1,10 @@
+myenv/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+key.txt

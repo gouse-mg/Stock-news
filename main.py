@@ -136,8 +136,7 @@ async def get_news(refresh: bool = False):
 
 # ---------------------------------------------------------------- Groq
 async def groq_json(system: str, user: str, max_tokens: int = 5000) -> dict:
-    GROQ_KEY_DIRECT = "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"
-    key = (os.environ.get("GROQ_API_KEY") or GROQ_KEY_DIRECT).strip()
+    key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key:
         raise HTTPException(500, "GROQ_API_KEY is not set on the server.")
     body = {

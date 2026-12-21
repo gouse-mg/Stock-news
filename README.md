@@ -10,6 +10,14 @@ News (Google News RSS, no key) -> click a card -> industries affected -> click a
 3. Add env var `GROQ_API_KEY` = your `gsk_...` key.
 
 ## Run locally
-    pip install -r requirements.txt
-    export GROQ_API_KEY=gsk_xxx
-    uvicorn main:app --reload
+In Windows PowerShell, from the project folder:
+
+```powershell
+py -m venv myenv
+.\myenv\Scripts\python.exe -m pip install -r requirements.txt
+$env:GROQ_API_KEY = "your_gsk_key"
+.\myenv\Scripts\python.exe -m uvicorn main:app --reload
+```
+
+Set `GROQ_API_KEY` in the same PowerShell window before starting the app. Do not put
+the key in source code or commit it; the local `key.txt` file is ignored by Git.
